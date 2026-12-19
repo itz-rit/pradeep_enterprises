@@ -17,9 +17,9 @@ test("careers", async ({ page }) => {
   await expect(page.getByText("into the field.")).toBeVisible();
   for (const path of ["/", "/jobs/"]) {
     await page.goto(path);
-    await expect(page.locator("main input, main select, .filters")).toHaveCount(
-      0,
-    );
+    await expect(
+      page.locator("#openings input, #openings select, .filters"),
+    ).toHaveCount(0);
     await expect(page.getByText("5 open roles")).toBeVisible();
     await expect(page.locator("article")).toHaveCount(5);
   }
@@ -28,10 +28,11 @@ test("careers", async ({ page }) => {
     .filter({ hasText: "Helper" })
     .getByText("View Details")
     .click();
-  await expect(page.locator("aside .apply")).toHaveAttribute("href", /Helper/);
+  await page.locator("aside .apply").click();
+  await expect(page.locator("#field-Position")).toHaveValue(/Helper/);
   await page.goto("/contact");
   await expect(page.getByText("Download WhatsApp QR code")).toHaveAttribute(
     "download",
-    "",
+    "recruitment.png",
   );
 });

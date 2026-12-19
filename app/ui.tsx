@@ -1,5 +1,9 @@
 "use client";
-import { useState, useRef } from "react";
+import services from "../lib/services.json";
+import businesses from "../lib/businesses.json";
+import { Enquire } from "./enquiry";
+import { ChevronDown } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -14,7 +18,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
-import { pay, wa, type Job } from "../lib/model";
+import { pay, type Job } from "../lib/model";
 export function Logo({ full = false }: { full?: boolean }) {
   if (full)
     return (
@@ -34,58 +38,151 @@ export function Logo({ full = false }: { full?: boolean }) {
     </Link>
   );
 }
-export function Header({ path }: { path: string }) {
-  const [open, set] = useState(false);
+const menus: [string, string, string[][]][] = [
+  ["Home", "/", []],
+  [
+    "About Us",
+    "/about",
+    [
+      ["Company Overview", "overview"],
+      ["Vision & Mission", "vision"],
+      ["Core Values", "values"],
+      ["Professional Work Culture", "culture"],
+    ],
+  ],
+  [
+    "Our Businesses",
+    "/#businesses",
+    businesses.map((b) => [b.name, "business-" + b.id]),
+  ],
+  ["Services", "/services", services.map((s) => [s.title, s.id])],
+  [
+    "Careers",
+    "/jobs",
+    [
+      ["Current Openings", "openings"],
+      ["Why Join Us", "why"],
+      ["Trainee Opportunities", "trainee"],
+    ],
+  ],
+  [
+    "Benefits",
+    "/benefits",
+    [
+      ["Performance Incentives", "incentives"],
+      ["Employee Benefits", "benefits"],
+      ["Provident Fund", "pf"],
+    ],
+  ],
+  ["FAQ", "/faq", []],
+  ["Contact", "/contact", []],
+];
+export function Header({
+  path,
+  position,
+}: {
+  path: string;
+  position?: string;
+}) {
+  const [open, set] = useState(false),
+    [drop, D] = useState("");
+  const head = useRef<HTMLElement>(null);
+  function close() {
+    set(false);
+    D("");
+  }
+  useEffect(() => {
+    function outside(e: PointerEvent) {
+      if (!head.current?.contains(e.target as Node)) close();
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
   return (
-    <header>
+    <header
+      ref={head}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) close();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          if (drop) {
+            head.current
+              ?.querySelector<HTMLButtonElement>(
+                ".nav-toggle[aria-expanded=true]",
+              )
+              ?.focus();
+            D("");
+          } else {
+            close();
+            head.current?.querySelector<HTMLButtonElement>(".menu")?.focus();
+          }
+        }
+      }}
+    >
       <div className="wrap bar">
         <Logo />
-        <nav className={open ? "open" : ""} onClick={() => set(false)}>
-          {[
-            "Home",
-            "About Us",
-            "Our Businesses",
-            "Careers",
-            "Benefits",
-            "Contact",
-          ].map((s, i) => {
-            const url = [
-              "/",
-              "/about",
-              "/#businesses",
-              "/jobs",
-              "/benefits",
-              "/contact",
-            ][i];
-            if (url.includes("#"))
-              return (
-                <a key={s} href={url}>
-                  {s}
-                </a>
-              );
-            return (
-              <Link
-                key={s}
+        <nav className={open ? "open" : ""} aria-label="Main">
+          {menus.map(([name, url, links]) => (
+            <div
+              key={name}
+              className="nav-item"
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) D("");
+              }}
+            >
+              <a
+                href={url}
+                onClick={close}
                 aria-current={
-                  path === url || (url === "/jobs" && /^\/jobs\//.test(path))
+                  path === url || (url === "/jobs" && path.startsWith("/jobs/"))
                     ? "page"
                     : undefined
                 }
-                href={url}
               >
-                {s}
-              </Link>
-            );
-          })}
+                {name}
+              </a>
+              {links.length > 0 && (
+                <>
+                  <button
+                    className="nav-toggle"
+                    aria-label={name + " sections"}
+                    aria-expanded={drop === name}
+                    onClick={() => D(drop === name ? "" : name)}
+                  >
+                    <ChevronDown />
+                  </button>
+                  {drop === name && (
+                    <div className="subnav">
+                      {links.map(([title, id]) => (
+                        <a
+                          key={id}
+                          href={
+                            (url.startsWith("/#") ? "/" : url + "/") + "#" + id
+                          }
+                          onClick={close}
+                        >
+                          {title}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          ))}
         </nav>
-        <Link className="btn" href="/jobs">
+        <Enquire kind="Job" position={position}>
           Apply Now <ArrowUpRight />
-        </Link>
+        </Enquire>
         <button
           className="menu"
           aria-expanded={open}
           aria-label="Menu"
-          onClick={() => set(!open)}
+          onClick={() => {
+            set(!open);
+            D("");
+          }}
         >
           {open ? <X /> : <Menu />}
         </button>
@@ -190,9 +287,9 @@ export function Hero() {
             <Link className="btn" href="/jobs">
               Explore Open Roles <ArrowRight />
             </Link>
-            <a className="btn secondary" href={wa()}>
+            <Enquire className="btn secondary" kind="Job">
               <MessageCircle /> WhatsApp Recruitment
-            </a>
+            </Enquire>
           </div>
           <div className="place">
             <MapPin /> Dharmapuri, Tamil Nadu
@@ -228,6 +325,38 @@ export function Hero() {
         </div>
       </div>
     </MotionConfig>
+  );
+}
+export function CareerCategories({ jobs }: { jobs: Job[] }) {
+  const groups: Record<string, string[]> = {
+    "Technical & Field Service": [
+      "helper-service-trainee",
+      "technical-engineer",
+    ],
+    "Office & Administration": ["office-admin-female"],
+    "Leadership & Management": ["manager", "team-leader"],
+  };
+  const [area, set] = useState("All roles");
+  return (
+    <>
+      <h3>Find Your Area of Interest</h3>
+      <div className="segments">
+        {["All roles", ...Object.keys(groups)].map((name) => (
+          <button
+            key={name}
+            aria-pressed={area === name}
+            onClick={() => set(name)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <Jobs
+        jobs={jobs.filter(
+          (j) => !groups[area] || groups[area].includes(j.slug),
+        )}
+      />
+    </>
   );
 }
 export function Jobs({
@@ -266,10 +395,10 @@ export function Jobs({
             </small>
           </div>
           <Link href={"/jobs/" + j.slug}>View Details</Link>
-          <a className="btn" href={wa(j.title)}>
+          <Enquire kind="Job" position={j.title}>
             <MessageCircle />
             Apply via WhatsApp
-          </a>
+          </Enquire>
         </article>
       ))}
     </div>

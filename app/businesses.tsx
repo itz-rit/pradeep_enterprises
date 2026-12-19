@@ -1,4 +1,5 @@
 "use client";
+import { Enquire } from "./enquiry";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -32,10 +33,6 @@ function Division({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const Icon = icons[b.id as keyof typeof icons];
-  const message =
-    "Hello Pradeep Enterprises, I am interested in learning about career opportunities at " +
-    b.name +
-    ". Please share the available job details and recruitment process.";
   const picture = (
     <div className="business-photo">
       <Image
@@ -110,15 +107,15 @@ function Division({
                 <b>Associated brands</b> · {b.brands}
               </p>
             )}
-            <a
-              className="btn"
-              href={
-                "https://wa.me/919384424222?text=" + encodeURIComponent(message)
-              }
-            >
-              <MessageCircle />
-              Career enquiry
-            </a>
+            <div className="row">
+              <Enquire kind="Job" business={b.name}>
+                <MessageCircle />
+                Career enquiry
+              </Enquire>
+              <Enquire kind="Business" className="secondary" business={b.name}>
+                Business enquiry
+              </Enquire>
+            </div>
           </div>
         </div>
       </dialog>

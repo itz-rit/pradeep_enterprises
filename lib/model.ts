@@ -13,15 +13,3 @@ export const pay = (j: Job) =>
   j.salary.toLocaleString("en-IN") +
   " / month" +
   (j.basic ? " basic" : "");
-export const wa = (title = "", number = "919384424222") =>
-  "https://wa.me/" +
-  number +
-  "?text=" +
-  encodeURIComponent(
-    "Hello Pradeep Enterprises, I am interested in " +
-      (title
-        ? "applying for the " +
-          title +
-          " position. Please share the recruitment details."
-        : "the job opportunities."),
-  );

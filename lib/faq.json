@@ -1,0 +1,135 @@
+[
+  {
+    "category": "About The Company",
+    "questions": [
+      [
+        "What is Pradeep Enterprises?",
+        "Pradeep Enterprises is a home-appliance service business providing technical assistance, customer support and appliance servicing."
+      ],
+      [
+        "Where is Pradeep Enterprises located?",
+        "Dharmapuri, Tamil Nadu, India."
+      ],
+      ["Which brands does Pradeep Enterprises work with?", "@brands"],
+      ["What other businesses are associated with the company?", "@businesses"]
+    ]
+  },
+  {
+    "category": "Job Opportunities",
+    "questions": [
+      ["What positions are currently available?", "@roles"],
+      [
+        "How can I apply for a job?",
+        "Select your preferred job position and complete the WhatsApp enquiry form to contact recruitment."
+      ],
+      ["Can freshers apply?", "@entry"],
+      ["Is previous experience mandatory?", "@experience"],
+      [
+        "Can I apply for multiple positions?",
+        "Contact recruitment to discuss your qualifications and preferred opportunities."
+      ],
+      ["Is technical training available?", "@training"],
+      ["How can I contact the recruitment team?", "@recruitment"]
+    ]
+  },
+  {
+    "category": "Salary & Incentives",
+    "questions": [
+      ["What is the monthly salary?", "@salaries"],
+      ["Are performance incentives available?", "@incentive"],
+      [
+        "Are incentives guaranteed?",
+        "No. The actual incentive amount depends on individual results, attendance, work activity and the applicable incentive policy."
+      ],
+      [
+        "How are incentives assessed?",
+        "Incentives are assessed based on attendance, work activity and performance against company expectations."
+      ],
+      [
+        "Are salary deductions applicable?",
+        "Applicable statutory deductions and other salary terms will be explained during recruitment."
+      ]
+    ]
+  },
+  {
+    "category": "Employee Benefits",
+    "questions": [
+      ["Is petrol allowance provided?", "@benefit0"],
+      ["Is staff accommodation available?", "@benefit1"],
+      ["Are mobile expenses covered?", "@benefit2"],
+      ["Is Provident Fund available?", "@benefit3"]
+    ]
+  },
+  {
+    "category": "Provident Fund",
+    "questions": [
+      [
+        "How much PF is deducted from salary?",
+        "The employee contribution is generally 12% of applicable PF wages, subject to statutory rules and wage limits."
+      ],
+      [
+        "Does the employer contribute to PF?",
+        "Employer contributions are provided as required by applicable law."
+      ],
+      [
+        "What is a UAN?",
+        "A Universal Account Number is used to identify and manage applicable EPF membership records."
+      ],
+      [
+        "How can I check my PF balance?",
+        "Eligible enrolled employees can check their contributions and balance through the official EPFO member portal or passbook."
+      ],
+      [
+        "Can I transfer my PF when changing jobs?",
+        "PF accounts are portable subject to applicable EPFO procedures."
+      ]
+    ]
+  },
+  {
+    "category": "Appliance Services",
+    "questions": [
+      [
+        "What appliances do you service?",
+        "Our service activities include air conditioners, refrigerators, washing machines and supported home appliances."
+      ],
+      [
+        "How can I request appliance service?",
+        "Complete the service enquiry form or contact our team directly."
+      ],
+      [
+        "What information should I provide?",
+        "Share your appliance type, brand, model number if available, location and a brief description of the issue."
+      ],
+      [
+        "What are the service charges?",
+        "Contact the service team for applicable inspection, service and repair charges."
+      ],
+      [
+        "Is warranty service available?",
+        "Warranty service eligibility depends on the brand, product, warranty conditions and applicable authorisation. Contact the team for confirmation."
+      ],
+      [
+        "How long will a repair take?",
+        "Repair time depends on the appliance condition, required work and availability of necessary components. Contact the service team for details."
+      ]
+    ]
+  },
+  {
+    "category": "Contact & Privacy",
+    "questions": [
+      ["What are the available contact numbers?", "@contacts"],
+      [
+        "Does the website store my application details?",
+        "No. The website prepares a WhatsApp message in your browser. You review and send the message through WhatsApp."
+      ],
+      [
+        "Should I submit Aadhaar or bank details through the enquiry form?",
+        "Do not share sensitive identity documents, bank details or passwords through the enquiry form."
+      ],
+      [
+        "Where can I find further assistance?",
+        "Visit the Contact page or use the WhatsApp enquiry option."
+      ]
+    ]
+  }
+]

@@ -1,3 +1,25 @@
+import QRCode from "qrcode";
+import { Enquire, Enquiry } from "../enquiry";
+import { FAQ } from "../faq";
+import {
+  Overview,
+  Principles,
+  Services,
+  Process,
+  Why,
+  CareerEnd,
+} from "../sections";
+import {
+  benefits,
+  contacts,
+  incentive,
+  numberFor,
+  origin as site,
+  pages,
+  privacy,
+  whatsapp,
+} from "../../lib/company";
+import { CareerCategories } from "../ui";
 import { notFound } from "next/navigation";
 import { Businesses } from "../businesses";
 import businesses from "../../lib/businesses.json";
@@ -13,15 +35,15 @@ import {
   Check,
 } from "lucide-react";
 import vacancies from "../../lib/jobs.json";
-const site = process.env.SITE_URL;
-import { active, pay, wa, type Job } from "../../lib/model";
+
+import { active, pay, type Job } from "../../lib/model";
 import { Header, Logo, Hero, Jobs, Share, CopyButton } from "../ui";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
   return [
     { path: [] },
-    ...["about", "jobs", "contact", "benefits", "privacy"].map((p) => ({
+    ...pages.map((p) => ({
       path: [p],
     })),
     ...vacancies.filter(active).map((j) => ({ path: ["jobs", j.slug] })),
@@ -35,7 +57,9 @@ const names: Record<string, string> = {
   jobs: "Find your next opportunity.",
   about: "About Pradeep Enterprises",
 
-  contact: "Contact recruitment",
+  services: "Expert care for your home appliances.",
+  faq: "How can we help you?",
+  contact: "Contact Pradeep Enterprises",
   privacy: "Candidate privacy",
   benefits: "Benefits that support your growth.",
 };
@@ -45,18 +69,35 @@ export async function generateMetadata({ params }: Props) {
     (path[1]
       ? vacancies.find((j) => active(j) && j.slug === path[1])?.title
       : names[path[0] || "home"]) + " | Pradeep Enterprises";
+  const description = path[1]
+    ? vacancies.find((j) => j.slug === path[1])?.responsibilities.split("\n")[0]
+    : (
+        {
+          faq: "Answers about appliance care, recruitment, incentives, benefits and contact details.",
+          services:
+            "Explore air conditioner, refrigerator and washing machine service in Dharmapuri and enquire on WhatsApp.",
+          jobs: "Explore current vacancies, monthly pay and training opportunities in Dharmapuri.",
+          privacy: privacy,
+          contact:
+            "Call or message Pradeep Enterprises in Dharmapuri for service and recruitment.",
+          benefits:
+            "Explore employee benefits, performance incentives and PF eligibility.",
+        } as Record<string, string>
+      )[path[0]] || intro;
   return {
     title,
-    description: intro,
-    alternates: site ? { canonical: site + "/" + path.join("/") } : undefined,
+    description,
+    alternates: {
+      canonical: site + "/" + (path.length ? path.join("/") + "/" : ""),
+    },
     openGraph: {
       title,
-      description: intro,
+      description,
       images: site ? [site + "/0.webp"] : [],
     },
   };
 }
-function About() {
+function About({ full = false }) {
   return (
     <section className="split">
       <Image
@@ -66,78 +107,73 @@ function About() {
         alt="Air conditioner filters"
       />
       <div>
-        <h2>{names.about}</h2>
-        <p>{intro}</p>
-        {[
-          "Air Conditioner Service",
-          "Refrigerator Service",
-          "Washing Machine Service",
-          "Home Appliance Repair",
-          "Customer Support",
-          "Field Service Management",
-        ].map((s, i) => (
-          <details key={s}>
-            <summary>
-              0{i + 1}　{s}
-            </summary>
-            {
-              [
-                "Air conditioner inspection, troubleshooting and servicing within training and authorisation.",
-                "Refrigerator inspection, troubleshooting and repair support.",
-                "Washing machine inspection, maintenance and technical support.",
-                "Technical diagnosis and repair of supported home appliances.",
-                "Customer communication, service coordination and follow-up.",
-                "Job allocation, field coordination, service quality monitoring and reporting.",
-              ][i]
-            }
-          </details>
-        ))}
+        <h2>{full ? "Service areas" : names.about}</h2>
+        {!full && (
+          <>
+            <p>{intro}</p>
+            <Link href="/about">Company overview</Link>
+          </>
+        )}
+        {full && (
+          <>
+            {[
+              "Air Conditioner Service",
+              "Refrigerator Service",
+              "Washing Machine Service",
+              "Home Appliance Repair",
+              "Customer Support",
+              "Field Service Management",
+            ].map((s, i) => (
+              <details key={s}>
+                <summary>
+                  0{i + 1}　{s}
+                </summary>
+                {
+                  [
+                    "Air conditioner inspection, troubleshooting and servicing within training and authorisation.",
+                    "Refrigerator inspection, troubleshooting and repair support.",
+                    "Washing machine inspection, maintenance and technical support.",
+                    "Technical diagnosis and repair of supported home appliances.",
+                    "Customer communication, service coordination and follow-up.",
+                    "Job allocation, field coordination, service quality monitoring and reporting.",
+                  ][i]
+                }
+              </details>
+            ))}
+          </>
+        )}
       </div>
     </section>
   );
 }
-function Benefits() {
+function Benefits({ standalone = false }) {
   return (
     <section>
-      <div className="mint card">
+      <div id="incentives" className="mint card">
         <TrendingUp />
         <h2>
-          Earn up to <strong>₹15,000</strong> extra per month.
+          Earn up to <strong>{incentive}</strong> extra per month.
         </h2>
         All listed positions are eligible for additional performance-based
         incentives. The actual amount depends on attendance, work activity,
         performance against company expectations and the applicable incentive
         policy.
       </div>
-      <h2>{names.benefits}</h2>
-      <div className="gridCards">
+      {standalone ? (
+        <h1 id="benefits">{names.benefits}</h1>
+      ) : (
+        <h2 id="benefits">{names.benefits}</h2>
+      )}
+      <div className="gridCards benefit-grid">
         {[Fuel, House, Smartphone, TrendingUp, ShieldCheck].map((Icon, i) => (
           <div className="card" key={i}>
             <Icon />
-            <h3>
-              {
-                [
-                  "Free petrol allowance",
-                  "Free staff accommodation",
-                  "Monthly mobile expense",
-                  "Performance incentives",
-                  "Provident Fund (PF)",
-                ][i]
-              }
-            </h3>
-            {
-              [
-                "Petrol allowance provided at no cost for eligible work-related travel, as per company policy.",
-                "Home quarters offered free of cost after completing one year of service, subject to company policy and availability.",
-                "Monthly mobile expense support provided free of cost for eligible staff, as per company policy.",
-                "Opportunity to earn up to ₹15,000 per month in additional incentives based on attendance, work activity and performance.",
-                "PF coverage for eligible employees in accordance with applicable EPF rules.",
-              ][i]
-            }
+            <h3>{benefits[i][0]}</h3>
+            {benefits[i][1]}
           </div>
         ))}
       </div>
-      <h2>Building your financial future.</h2>
+      <h2 id="pf">Building your financial future.</h2>
       <details>
         <summary>How much is deducted?</summary>The employee contribution
         deducted from salary is generally 12% of applicable PF wages, subject to
@@ -170,7 +206,7 @@ function Benefits() {
 }
 function Culture() {
   return (
-    <section className="split">
+    <section id="culture" className="split">
       <div>
         <h2>Professional work culture.</h2>
         {[
@@ -225,15 +261,17 @@ function Detail({ j, jobs }: { j: Job; jobs: Job[] }) {
           {j.deadline && "Apply by " + j.deadline}
           {j.incentive && (
             <small>
-              Eligible for performance incentives up to ₹15,000 per month,
+              Eligible for performance incentives up to {incentive} per month,
               subject to results and policy.
             </small>
           )}
-          <a className="btn apply" href={wa(j.title)}>
+          <Enquire className="btn apply" kind="Job" position={j.title}>
             Apply via WhatsApp
-          </a>
+          </Enquire>
 
-          <a href="tel:+919384424222">Call +91 93844 24222</a>
+          <a href={"tel:+" + numberFor(contacts.Recruitment)}>
+            Call +91 {contacts.Recruitment}
+          </a>
         </aside>
       </section>
       <h2>Other open positions</h2>
@@ -277,113 +315,116 @@ export default async function Page({ params }: Props) {
   if (slug && !j) notFound();
   return (
     <>
-      <Header path={"/" + path.join("/")} />
+      <Header path={"/" + path.join("/")} position={j?.title} />
       <main>
         {p === "home" && (
           <>
             <Hero />
-            <div className="partners">
-              <div className="wrap">
-                <h3>Authorised Service Partners</h3>
-                <div className="brands">
-                  <Image
-                    src="/brands/ifb.png"
-                    alt="IFB"
-                    width={390}
-                    height={130}
-                  />
-                  <Image
-                    src="/brands/havells.png"
-                    alt="Havells"
-                    width={500}
-                    height={86}
-                  />
-                  <Image
-                    src="/brands/voltas.png"
-                    alt="Voltas"
-                    width={500}
-                    height={164}
-                  />
-                  <b>ONIDA</b>
-                  <Image
-                    src="/brands/elista.png"
-                    alt="Elista"
-                    width={152}
-                    height={68}
-                  />
-                  <Image
-                    src="/brands/hitachi.png"
-                    alt="Hitachi"
-                    width={345}
-                    height={60}
-                  />
-                </div>
-                <small>
-                  Brand authorisations and service coverage may vary by product
-                  category and territory.
-                </small>
-              </div>
-            </div>
+            <Partners />
           </>
         )}
         <div className={"wrap content " + (p === "privacy" ? "narrow" : "")}>
-          {p === "home" && <About />}
-          {p === "home" && <Businesses />}
+          {p === "home" && (
+            <>
+              <About />
+              <Principles preview />
+              <Services preview />
+              <Businesses />
+              <Why preview />
+            </>
+          )}
+          {p === "about" && (
+            <>
+              <Overview />
+              <About full />
+              <Principles />
+            </>
+          )}
+          {p === "services" && (
+            <>
+              <Services />
+              <Process />
+              <Partners />
+              <FAQ jobs={jobs} mode="service" />
+            </>
+          )}
           {!j && ["home", "jobs"].includes(p) && (
-            <section>
-              <h2>{names.jobs}</h2>
-              <Jobs jobs={jobs} />
+            <section id="openings">
+              {p === "jobs" ? (
+                <>
+                  <h1>{names.jobs}</h1>
+                  <CareerCategories jobs={jobs} />
+                </>
+              ) : (
+                <>
+                  <h2>{names.jobs}</h2>
+                  <Jobs jobs={jobs} />
+                </>
+              )}
               <p>{salary}</p>
             </section>
           )}
-          {j && <Detail j={j} jobs={jobs} />}
-
-          {p === "about" && <About />}
-          {["home", "benefits"].includes(p) && <Benefits />}
-          {["about", "home"].includes(p) && <Culture />}
-          {["contact", "privacy"].includes(p) && <h1>{names[p]}</h1>}
-
-          {p === "privacy" && (
-            <p>
-              This website does not collect or store applications. Choosing
-              Apply via WhatsApp opens a draft message to Pradeep Enterprises.
-              Review it before sending. Avoid sharing identity documents or bank
-              details. For questions,{" "}
-              <Link href="/contact">contact recruitment</Link>.
-            </p>
-          )}
-          {p === "contact" && (
+          {p === "jobs" && !j && (
             <>
-              Dharmapuri, Tamil Nadu, India
-              <section className="gridCards">
-                {["Primary", "Recruitment", "Additional"].map((s, i) => {
-                  const n = "9384424" + String(i + 1).repeat(3);
-                  return (
-                    <div className="card stack" key={n}>
-                      <h3>{s}</h3>
-                      <a href={"tel:+91" + n}>Call +91 93844 {n.slice(5)}</a>
-                      <a href={wa("", "91" + n)}>WhatsApp</a>
-                      <CopyButton value={"+91" + n} label="Copy number" />
-                    </div>
-                  );
-                })}
-              </section>
-              <a download href="/recruitment.png">
-                <Image
-                  src="/recruitment.png"
-                  alt="Recruitment WhatsApp QR"
-                  width={220}
-                  height={220}
-                />
-                Download WhatsApp QR code
-              </a>
+              <Why />
+              <CareerEnd jobs={jobs} />
             </>
           )}
+          {j && <Detail j={j} jobs={jobs} />}
+          {["home", "benefits"].includes(p) && (
+            <Benefits standalone={p === "benefits"} />
+          )}
+          {["about", "home"].includes(p) && <Culture />}
+          {["faq", "home"].includes(p) && (
+            <FAQ jobs={jobs} mode={p === "home" ? "home" : "all"} />
+          )}
+          {p === "contact" && <h1>{names.contact}</h1>}
+          {p === "privacy" && (
+            <>
+              <h1>{names.privacy}</h1>
+              <p>{privacy}</p>
+              <p>
+                Continue to WhatsApp opens a draft in WhatsApp or WhatsApp Web.
+                You decide whether to send it. Copy Message places a copy on
+                your device’s clipboard. Clear Form removes your entries from
+                this page.
+              </p>
+              <p>
+                Do not share Aadhaar, bank details, passwords or identity
+                documents. For questions,{" "}
+                <Link href="/contact">contact us</Link>.
+              </p>
+            </>
+          )}
+          <Enquiry
+            inline={["home", "contact", "services"].includes(p)}
+            initial={{
+              kind:
+                p === "services"
+                  ? "Service"
+                  : p === "contact"
+                    ? "General"
+                    : "Job",
+              position: j?.title,
+            }}
+          />
+          {["home", "contact"].includes(p) && <Contact />}
         </div>
       </main>
-      <a className="float" href={wa()} aria-label="WhatsApp Recruitment">
+      <Enquire
+        className="float"
+        kind={
+          p === "services"
+            ? "Service"
+            : p === "jobs" || p === "home"
+              ? "Job"
+              : "General"
+        }
+        position={j?.title}
+      >
         <MessageCircle />
-      </a>
+        <span className="sr-only">WhatsApp enquiry</span>
+      </Enquire>
       <footer>
         <div className="wrap business-footer">
           <div className="stack">
@@ -391,12 +432,17 @@ export default async function Page({ params }: Props) {
             Home appliance service and technical support in Dharmapuri, Tamil
             Nadu.
             <div className="row">
+              <Link href="/services">Services</Link>
+              <Link href="/faq">FAQ</Link>
+              <Link href="/contact">Contact</Link>
               <Link href="/about">About Us</Link>
               <Link href="/jobs">Current openings</Link>
               <Link href="/benefits">Employee benefits</Link>
 
-              <a href="tel:+919384424222">Recruitment +91 93844 24222</a>
-              <a href={wa()}>WhatsApp</a>
+              <a href={"tel:+" + numberFor(contacts.Recruitment)}>
+                Recruitment +91 {contacts.Recruitment}
+              </a>
+              <a href={recruitmentLink}>WhatsApp</a>
               <Link href="/privacy">Privacy</Link>
             </div>
             Growing together through service, teamwork and opportunity.
@@ -416,5 +462,90 @@ export default async function Page({ params }: Props) {
         </div>
       </footer>
     </>
+  );
+}
+
+function Partners() {
+  return (
+    <div className="partners">
+      <div className="wrap">
+        <h3>Authorised Service Partners</h3>
+        <div className="brands">
+          <Image src="/brands/ifb.png" alt="IFB" width={390} height={130} />
+          <Image
+            src="/brands/havells.png"
+            alt="Havells"
+            width={500}
+            height={86}
+          />
+          <Image
+            src="/brands/voltas.png"
+            alt="Voltas"
+            width={500}
+            height={164}
+          />
+          <b>ONIDA</b>
+          <Image
+            src="/brands/elista.png"
+            alt="Elista"
+            width={152}
+            height={68}
+          />
+          <Image
+            src="/brands/hitachi.png"
+            alt="Hitachi"
+            width={345}
+            height={60}
+          />
+        </div>
+        <small>
+          Brand authorisations and service coverage may vary by product category
+          and territory.
+        </small>
+      </div>
+    </div>
+  );
+}
+const recruitmentLink = whatsapp(
+  numberFor(contacts.Recruitment),
+  "Hello Pradeep Enterprises, I am interested in the job opportunities.",
+);
+async function Contact() {
+  const qr = await QRCode.toDataURL(recruitmentLink, { width: 512 });
+  return (
+    <section>
+      <h2>Contact information</h2>
+      <p>Dharmapuri, Tamil Nadu, India</p>
+      <div className="contact-grid">
+        {Object.entries(contacts).map(([role, n]) => (
+          <div className="card stack" key={role}>
+            <h3>{role}</h3>
+            <a href={"tel:+" + numberFor(n)}>Call +91 {n}</a>
+            <a
+              href={
+                role === "Recruitment"
+                  ? recruitmentLink
+                  : whatsapp(
+                      numberFor(n),
+                      "Hello Pradeep Enterprises, I have an enquiry.",
+                    )
+              }
+            >
+              WhatsApp
+            </a>
+            <CopyButton value={"+" + numberFor(n)} label="Copy number" />
+          </div>
+        ))}
+        <a className="card qr" download="recruitment.png" href={qr}>
+          <Image
+            src={qr}
+            alt="Recruitment WhatsApp QR"
+            width={148}
+            height={148}
+          />
+          Download WhatsApp QR code
+        </a>
+      </div>
+    </section>
   );
 }

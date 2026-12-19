@@ -1,0 +1,104 @@
+[
+  {
+    "id": "ac",
+    "title": "Air Conditioner Service",
+    "image": "/1.webp",
+    "items": [
+      "Air conditioner inspection",
+      "Cooling problem diagnosis",
+      "Filter inspection and cleaning",
+      "Technical troubleshooting",
+      "Maintenance support",
+      "Repair assistance within authorisation"
+    ],
+    "concerns": [
+      "Insufficient cooling",
+      "Water leakage",
+      "Unusual noise",
+      "Airflow problems",
+      "Power-related issues",
+      "Error indications"
+    ]
+  },
+  {
+    "id": "refrigerator",
+    "title": "Refrigerator Service",
+    "image": "/services/0.webp",
+    "items": [
+      "Refrigerator inspection",
+      "Cooling system diagnosis",
+      "Temperature-related troubleshooting",
+      "Electrical component inspection",
+      "Maintenance and repair support"
+    ],
+    "concerns": [
+      "Refrigerator not cooling",
+      "Excessive ice formation",
+      "Water leakage",
+      "Unusual operating sounds",
+      "Temperature fluctuations",
+      "Power-related issues"
+    ]
+  },
+  {
+    "id": "washer",
+    "title": "Washing Machine Service",
+    "image": "/services/1.webp",
+    "items": [
+      "Washing machine inspection",
+      "Washing and spinning issue diagnosis",
+      "Drainage troubleshooting",
+      "Electrical inspection",
+      "Maintenance and repair support"
+    ],
+    "concerns": [
+      "Machine not starting",
+      "Water drainage problems",
+      "Excessive vibration",
+      "Drum rotation issues",
+      "Water leakage",
+      "Error codes"
+    ]
+  },
+  {
+    "id": "repair",
+    "title": "Home Appliance Repair",
+    "image": "/businesses/repair.webp",
+    "items": [
+      "Appliance inspection",
+      "Fault identification",
+      "Component troubleshooting",
+      "Repair assistance",
+      "Technical guidance"
+    ],
+    "concerns": []
+  },
+  {
+    "id": "support",
+    "title": "Customer Support",
+    "image": "/services/2.webp",
+    "items": [
+      "Customer communication",
+      "Service request coordination",
+      "Appointment coordination",
+      "Service follow-up",
+      "Customer assistance",
+      "Service-related information"
+    ],
+    "concerns": []
+  },
+  {
+    "id": "field",
+    "title": "Field Service Management",
+    "image": "/services/3.webp",
+    "items": [
+      "Service call allocation",
+      "Field team coordination",
+      "Work progress monitoring",
+      "Service quality monitoring",
+      "Job completion follow-up",
+      "Service documentation"
+    ],
+    "concerns": []
+  }
+]

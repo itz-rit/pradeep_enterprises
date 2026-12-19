@@ -48,15 +48,7 @@ test("business cards, navigation and career enquiries", async ({ page }) => {
           .evaluate((el) => (el as HTMLImageElement).naturalWidth),
       )
       .toBe(960);
-    await expect(dialog.getByRole("link")).toHaveAttribute(
-      "href",
-      "https://wa.me/919384424222?text=" +
-        encodeURIComponent(
-          "Hello Pradeep Enterprises, I am interested in learning about career opportunities at " +
-            b.name +
-            ". Please share the available job details and recruitment process.",
-        ),
-    );
+    await expect(dialog.getByText("Career enquiry")).toBeVisible();
     await page.waitForTimeout(350);
     if (index === 0)
       await page.screenshot({ path: ".local/business-modal.png" });
@@ -65,6 +57,9 @@ test("business cards, navigation and career enquiries", async ({ page }) => {
     else await dialog.getByRole("button", { name: "Close" }).click();
     await expect(dialog).toBeHidden();
     await expect(button).toBeFocused();
+    await button.click();
+    await dialog.getByText("Career enquiry").click();
+    await expect(page.locator("#field-Business")).toHaveValue(b.name);
   }
   await page.goto("/jobs/");
   await page.getByLabel("Menu", { exact: true }).click();
