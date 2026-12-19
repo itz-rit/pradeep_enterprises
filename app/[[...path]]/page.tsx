@@ -286,16 +286,37 @@ export default async function Page({ params }: Props) {
               <div className="wrap">
                 <h3>Authorised Service Partners</h3>
                 <div className="brands">
-                  {[
-                    "IFB",
-                    "HAVELLS",
-                    "VOLTAS",
-                    "ONIDA",
-                    "Elista",
-                    "HITACHI",
-                  ].map((b) => (
-                    <b key={b}>{b}</b>
-                  ))}
+                  <Image
+                    src="/brands/ifb.png"
+                    alt="IFB"
+                    width={390}
+                    height={130}
+                  />
+                  <Image
+                    src="/brands/havells.png"
+                    alt="Havells"
+                    width={500}
+                    height={86}
+                  />
+                  <Image
+                    src="/brands/voltas.png"
+                    alt="Voltas"
+                    width={500}
+                    height={164}
+                  />
+                  <b>ONIDA</b>
+                  <Image
+                    src="/brands/elista.png"
+                    alt="Elista"
+                    width={152}
+                    height={68}
+                  />
+                  <Image
+                    src="/brands/hitachi.png"
+                    alt="Hitachi"
+                    width={345}
+                    height={60}
+                  />
                 </div>
                 <small>
                   Brand authorisations and service coverage may vary by product

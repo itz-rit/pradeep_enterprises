@@ -266,7 +266,9 @@ p {
   font-size: 18px;
 }
 .brands {
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-items: center;
   gap: 20px;
   margin: 24px auto;
   color: #465753;
@@ -275,16 +277,21 @@ p {
 }
 .brands b {
   font-weight: 900;
-}
-.brands b:nth-child(odd) {
-  font-style: italic;
-}
-.brands b:first-child {
-  font-family: Georgia;
-  font-size: 1.3em;
-}
-.brands b:nth-child(4) {
   letter-spacing: 2px;
+}
+.brands img {
+  width: min(94%, 144px);
+  height: auto;
+  transition: transform 0.22s ease;
+}
+.brands img[alt="IFB"] {
+  width: min(56%, 90px);
+}
+.brands img[alt="Elista"] {
+  width: min(72%, 104px);
+}
+.brands img:hover {
+  transform: scale(1.04);
 }
 .brands b:hover {
   color: var(--t);
