@@ -1,0 +1,227 @@
+#businesses,
+.business-entry {
+  scroll-margin-top: 110px;
+}
+#businesses h2 {
+  margin: 18px 0 14px;
+}
+#businesses > p {
+  max-width: 795px;
+  margin-bottom: 34px;
+}
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  grid-auto-rows: 1fr;
+}
+.business-entry,
+.business-reveal,
+.business-card {
+  height: 100%;
+  min-width: 0;
+}
+.business-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+.business-entry:target .business-card,
+.business-card:hover {
+  border-color: #87b9af;
+  box-shadow: 0 10px 26px #07564d12;
+}
+.business-photo {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: var(--mint);
+}
+.business-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s;
+}
+.business-body {
+  padding: clamp(18px, 1.85vw, 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+.business-badge {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 650;
+  color: var(--t);
+  background: var(--mint);
+  border-radius: 12px;
+  padding: 7px 10px;
+  margin-bottom: 17px;
+}
+.business-badge svg {
+  width: 17px;
+  height: 17px;
+}
+.business-body h3 {
+  font-size: clamp(22px, 1.75vw, 26px);
+  margin: 0;
+  line-height: 1.18;
+}
+.business-body p {
+  margin: 12px 0 22px;
+  line-height: 1.6;
+}
+.business-card button {
+  margin-top: auto;
+}
+.business-card button svg {
+  transition: transform 0.2s;
+}
+.business-modal {
+  margin: auto;
+  background: white;
+  color: inherit;
+  width: min(92vw, 580px);
+  border-radius: 20px;
+  max-height: 90dvh;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 70px #142b2933;
+  opacity: 0;
+  transform: translateY(9px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+.business-modal[open] {
+  opacity: 1;
+  transform: none;
+}
+.business-modal::backdrop {
+  background: #142b2966;
+  backdrop-filter: blur(3px);
+}
+@starting-style {
+  .business-modal[open] {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+body:has(.business-modal[open]) {
+  overflow: hidden;
+}
+.business-inner {
+  position: relative;
+}
+.business-close {
+  position: sticky;
+  top: 12px;
+  float: right;
+  margin-right: 12px;
+  margin-bottom: -48px;
+  z-index: 1;
+  padding: 11px;
+  border-radius: 50%;
+}
+.business-modal .business-photo {
+  width: 100%;
+  max-height: 30dvh;
+}
+.business-body h4 {
+  font-weight: 700;
+  color: var(--t);
+}
+.business-body ul {
+  padding-left: 20px;
+  margin: 8px 0 16px;
+  list-style: disc;
+}
+.business-body li::marker {
+  color: #c59a4a;
+}
+.business-footer {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 42px;
+}
+.business-links {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.business-links a {
+  width: fit-content;
+}
+@media (max-width: 1020px) {
+  .business-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+@media (max-width: 680px) {
+  .business-modal {
+    max-height: 94dvh;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .business-modal .business-body {
+    padding: 16px 19px;
+  }
+  .business-modal .business-badge {
+    margin-bottom: 12px;
+  }
+  .business-modal p {
+    margin: 8px 0 14px;
+    line-height: 1.48;
+  }
+  .business-modal ul {
+    margin-bottom: 6px;
+  }
+  .business-modal .btn {
+    margin-top: 6px;
+    width: 100%;
+  }
+  .business-grid,
+  .business-footer {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+  .business-body {
+    padding: 21px;
+  }
+  .business-badge {
+    font-size: 12px;
+  }
+  .business-links {
+    padding-right: 42px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#businesses) {
+    scroll-behavior: smooth;
+  }
+  .business-card:hover {
+    transform: translateY(-3px);
+  }
+  .business-card:hover img {
+    transform: scale(1.04);
+  }
+  .business-card button:hover svg {
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .business-modal {
+    transition: none;
+  }
+}

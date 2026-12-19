@@ -1,0 +1,88 @@
+[
+  {
+    "id": "appliances",
+    "name": "Pradeep Enterprises",
+    "category": "Authorised Home Appliance Services",
+    "description": "Providing home-appliance servicing, customer support, field engineering, technical assistance and service management for leading national and international appliance brands.",
+    "activities": [
+      "Air conditioner servicing",
+      "Refrigerator servicing",
+      "Washing machine servicing",
+      "Technical support",
+      "Customer service",
+      "Service management"
+    ],
+    "brands": "IFB, Havells, Voltas, Onida, Elista and Hitachi.",
+    "alt": "Split air conditioner, front-load washer and refrigerator"
+  },
+  {
+    "id": "dining",
+    "name": "Seyon Restaurant",
+    "category": "Food & Hospitality",
+    "description": "Restaurant operations focused on food service, hospitality, customer satisfaction and daily restaurant management.",
+    "activities": [
+      "Restaurant operations",
+      "Food service",
+      "Customer hospitality",
+      "Kitchen coordination",
+      "Restaurant administration"
+    ],
+    "alt": "Biryani and curry on a dining table"
+  },
+  {
+    "id": "cafe",
+    "name": "Seyon Cafe",
+    "category": "Cafe & Food Services",
+    "description": "Cafe operations focused on beverages, refreshments, food service and delivering a pleasant customer experience.",
+    "activities": [
+      "Cafe operations",
+      "Beverage preparation",
+      "Food and refreshments",
+      "Customer service",
+      "Daily operational support"
+    ],
+    "alt": "Cappuccino and espresso machine"
+  },
+  {
+    "id": "repair",
+    "name": "A2Z Multi-Brand Service Center",
+    "category": "Multi-Brand Appliance Services",
+    "description": "Private multi-brand home-appliance servicing, technical troubleshooting, repair support and customer assistance.",
+    "activities": [
+      "Multi-brand appliance repair",
+      "Appliance maintenance",
+      "Technical troubleshooting",
+      "Field service",
+      "Customer support"
+    ],
+    "alt": "Multimeter, repair tools and circuit board"
+  },
+  {
+    "id": "finance",
+    "name": "Jai Kuberan Finance Office",
+    "category": "Finance & Administration",
+    "description": "Finance office operations focused on customer coordination, documentation, administrative assistance and daily office management.",
+    "activities": [
+      "Finance office operations",
+      "Customer coordination",
+      "Documentation",
+      "Record management",
+      "Administrative support"
+    ],
+    "alt": "Calculator, stationery and documents"
+  },
+  {
+    "id": "digital",
+    "name": "Trinity Webs",
+    "category": "Web & Digital Solutions",
+    "description": "Web and digital business operations focused on digital projects, project coordination and customer support.",
+    "activities": [
+      "Web-related business operations",
+      "Digital solutions",
+      "Project coordination",
+      "Client communication",
+      "Customer support"
+    ],
+    "alt": "Laptop with a website design"
+  }
+]

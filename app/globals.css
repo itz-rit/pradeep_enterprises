@@ -402,15 +402,6 @@ input[type="checkbox"] {
   width: auto;
   accent-color: var(--t);
 }
-.filters > *:not(svg) {
-  flex: 1 1 135px;
-}
-.filters input:first-of-type {
-  flex: 2 1 225px;
-}
-.filters input[type="number"] {
-  flex: 1 1 94px;
-}
 .narrow {
   max-width: 680px;
 }
@@ -618,7 +609,8 @@ th {
     font-size: 8px;
   }
   .logo img {
-    width: 34px;
+    width: clamp(43px, 14vw, 58px);
+    height: auto;
   }
   .bar .btn {
     font-size: 13px;

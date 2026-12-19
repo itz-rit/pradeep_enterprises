@@ -8,7 +8,6 @@ import {
   Menu,
   X,
   MessageCircle,
-  Search,
   BriefcaseBusiness,
   Copy,
 } from "lucide-react";
@@ -16,10 +15,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 import { pay, wa, type Job } from "../lib/model";
-export function Logo() {
+export function Logo({ full = false }: { full?: boolean }) {
+  if (full)
+    return (
+      <Link className="w-fit" href="/">
+        <Image
+          src="/pradeep-logo.png"
+          width={144}
+          height={180}
+          alt="Pradeep Enterprises"
+        />
+      </Link>
+    );
   return (
     <Link className="logo" href="/">
-      <Image src="/icon.svg" width={47} height={42} alt="" />
+      <Image src="/pradeep-crest.png" width={68} height={68} priority alt="" />
       Pradeep<span>Enterprises</span>
     </Link>
   );
@@ -31,24 +41,42 @@ export function Header({ path }: { path: string }) {
       <div className="wrap bar">
         <Logo />
         <nav className={open ? "open" : ""} onClick={() => set(false)}>
-          {["Home", "About Us", "Careers", "Benefits", "Contact"].map(
-            (s, i) => {
-              const url = ["/", "/about", "/jobs", "/benefits", "/contact"][i];
+          {[
+            "Home",
+            "About Us",
+            "Our Businesses",
+            "Careers",
+            "Benefits",
+            "Contact",
+          ].map((s, i) => {
+            const url = [
+              "/",
+              "/about",
+              "/#businesses",
+              "/jobs",
+              "/benefits",
+              "/contact",
+            ][i];
+            if (url.includes("#"))
               return (
-                <Link
-                  key={s}
-                  aria-current={
-                    path === url || (i === 2 && /^\/jobs\//.test(path))
-                      ? "page"
-                      : undefined
-                  }
-                  href={url}
-                >
+                <a key={s} href={url}>
                   {s}
-                </Link>
+                </a>
               );
-            },
-          )}
+            return (
+              <Link
+                key={s}
+                aria-current={
+                  path === url || (url === "/jobs" && /^\/jobs\//.test(path))
+                    ? "page"
+                    : undefined
+                }
+                href={url}
+              >
+                {s}
+              </Link>
+            );
+          })}
         </nav>
         <Link className="btn" href="/jobs">
           Apply Now <ArrowUpRight />
@@ -209,98 +237,19 @@ export function Jobs({
   jobs: Job[];
   compact?: boolean;
 }) {
-  const [q, Q] = useState(""),
-    [exp, E] = useState(""),
-    [sort, S] = useState(""),
-    [low, L] = useState(""),
-    [high, H] = useState("");
-  const list = jobs
-    .filter(
-      (j) =>
-        [j.title, j.skills, j.responsibilities, j.training]
-          .join(" ")
-          .toLowerCase()
-          .includes(q.trim().toLowerCase()) &&
-        (!exp || j.experience === exp) &&
-        j.salary >= +low &&
-        (!high || j.salary <= +high),
-    )
-    .sort((a, b) =>
-      sort
-        ? (a.salary - b.salary) * Number(sort)
-        : (b.published || b.created || "").localeCompare(
-            a.published || a.created || "",
-          ),
-    );
   return (
     <div>
       {!compact && (
-        <>
-          <div className="row filters">
-            <Search />
-            <input
-              aria-label="Search jobs"
-              placeholder="Title, skill or responsibility"
-              value={q}
-              onChange={(e) => Q(e.target.value)}
-            />
-            <input
-              type="number"
-              aria-label="Minimum salary"
-              placeholder="Min ₹"
-              value={low}
-              onChange={(e) => L(e.target.value)}
-            />
-            <input
-              type="number"
-              aria-label="Maximum salary"
-              placeholder="Max ₹"
-              value={high}
-              onChange={(e) => H(e.target.value)}
-            />
-            <select
-              aria-label="Experience"
-              value={exp}
-              onChange={(e) => E(e.target.value)}
-            >
-              <option value="">All experience</option>
-              {[...new Set(jobs.map((j) => j.experience))].map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </select>
-            <select
-              aria-label="Order"
-              value={sort}
-              onChange={(e) => S(e.target.value)}
-            >
-              <option value="">Most recent</option>
-              <option value="-1">Highest salary</option>
-              <option value="1">Lowest salary</option>
-            </select>
-            <button
-              className="secondary"
-              onClick={() => {
-                Q("");
-                L("");
-                H("");
-                E("");
-                S("");
-              }}
-            >
-              Clear filters
-            </button>
-          </div>
-          <p aria-live="polite">
-            {list.length} open {list.length === 1 ? "role" : "roles"}
-          </p>
-        </>
+        <p>
+          {jobs.length} open {jobs.length === 1 ? "role" : "roles"}
+        </p>
       )}
-      {!list.length && (
+      {!jobs.length && (
         <div className="card">
-          No matching openings. Try another search or check back later.
+          No current openings. Please check back later.
         </div>
       )}
-      {list.map((j) => (
+      {jobs.map((j) => (
         <article className="row job" key={j.id}>
           <BriefcaseBusiness />
           <div className="grow">

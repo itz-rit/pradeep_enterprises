@@ -15,16 +15,19 @@ test("careers", async ({ page }) => {
   }
   await page.getByLabel("Next slide").click();
   await expect(page.getByText("into the field.")).toBeVisible();
-  await page.goto("/jobs");
-  await page.getByLabel("Search jobs").fill("tools");
-  await expect(page.locator("article")).toHaveCount(1);
-  await page.getByLabel("Maximum salary").fill("11000");
-  await expect(page.locator("article")).toHaveCount(0);
-  await page.getByText("Clear filters").click();
+  for (const path of ["/", "/jobs/"]) {
+    await page.goto(path);
+    await expect(page.locator("main input, main select, .filters")).toHaveCount(
+      0,
+    );
+    await expect(page.getByText("5 open roles")).toBeVisible();
+    await expect(page.locator("article")).toHaveCount(5);
+  }
   await page
-    .getByLabel("Experience", { exact: true })
-    .selectOption({ label: "Entry-level opportunity" });
-  await page.getByText("View Details").click();
+    .locator("article")
+    .filter({ hasText: "Helper" })
+    .getByText("View Details")
+    .click();
   await expect(page.locator("aside .apply")).toHaveAttribute("href", /Helper/);
   await page.goto("/contact");
   await expect(page.getByText("Download WhatsApp QR code")).toHaveAttribute(

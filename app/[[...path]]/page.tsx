@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { Businesses } from "../businesses";
+import businesses from "../../lib/businesses.json";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -305,6 +307,7 @@ export default async function Page({ params }: Props) {
         )}
         <div className={"wrap content " + (p === "privacy" ? "narrow" : "")}>
           {p === "home" && <About />}
+          {p === "home" && <Businesses />}
           {!j && ["home", "jobs"].includes(p) && (
             <section>
               <h2>{names.jobs}</h2>
@@ -361,24 +364,34 @@ export default async function Page({ params }: Props) {
         <MessageCircle />
       </a>
       <footer>
-        <div className="wrap stack">
-          <Logo />
-          Home appliance service and technical support in Dharmapuri, Tamil
-          Nadu.
-          <div className="row">
-            <Link href="/about">About Us</Link>
-            <Link href="/jobs">Current openings</Link>
-            <Link href="/benefits">Employee benefits</Link>
+        <div className="wrap business-footer">
+          <div className="stack">
+            <Logo full />
+            Home appliance service and technical support in Dharmapuri, Tamil
+            Nadu.
+            <div className="row">
+              <Link href="/about">About Us</Link>
+              <Link href="/jobs">Current openings</Link>
+              <Link href="/benefits">Employee benefits</Link>
 
-            <a href="tel:+919384424222">Recruitment +91 93844 24222</a>
-            <a href={wa()}>WhatsApp</a>
-            <Link href="/privacy">Privacy</Link>
+              <a href="tel:+919384424222">Recruitment +91 93844 24222</a>
+              <a href={wa()}>WhatsApp</a>
+              <Link href="/privacy">Privacy</Link>
+            </div>
+            Growing together through service, teamwork and opportunity.
+            <small>
+              © {new Date().getFullYear()} Pradeep Enterprises. All rights
+              reserved.
+            </small>
           </div>
-          Growing together through service, teamwork and opportunity.
-          <small>
-            © {new Date().getFullYear()} Pradeep Enterprises. All rights
-            reserved.
-          </small>
+          <div className="business-links">
+            <h3>Our Businesses</h3>
+            {businesses.map((b) => (
+              <a key={b.id} href={"/#business-" + b.id}>
+                {b.name}
+              </a>
+            ))}
+          </div>
         </div>
       </footer>
     </>
