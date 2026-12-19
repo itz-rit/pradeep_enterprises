@@ -25,10 +25,7 @@ test("careers", async ({ page }) => {
     .getByLabel("Experience", { exact: true })
     .selectOption({ label: "Entry-level opportunity" });
   await page.getByText("View Details").click();
-  await expect(page.getByText("WhatsApp enquiry")).toHaveAttribute(
-    "href",
-    /Helper/,
-  );
+  await expect(page.locator("aside .apply")).toHaveAttribute("href", /Helper/);
   await page.goto("/contact");
   await expect(page.getByText("Download WhatsApp QR code")).toHaveAttribute(
     "download",

@@ -10,11 +10,21 @@ import {
   ShieldCheck,
   Check,
 } from "lucide-react";
-import { rows, site, accepting } from "../../lib/db";
+import vacancies from "../../lib/jobs.json";
+const site = process.env.SITE_URL;
 import { active, pay, wa, type Job } from "../../lib/model";
 import { Header, Logo, Hero, Jobs, Share, CopyButton } from "../ui";
-import { Track, Apply } from "../forms";
-export const dynamic = "force-dynamic";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return [
+    { path: [] },
+    ...["about", "jobs", "contact", "benefits", "privacy"].map((p) => ({
+      path: [p],
+    })),
+    ...vacancies.filter(active).map((j) => ({ path: ["jobs", j.slug] })),
+  ];
+}
 type Props = { params: Promise<{ path?: string[] }> };
 const intro =
   "Pradeep Enterprises is a home-appliance service business based in Dharmapuri, Tamil Nadu. We work as an authorised service partner for leading national and international brands, delivering dependable customer service and technical support.";
@@ -22,24 +32,26 @@ const names: Record<string, string> = {
   home: "Careers in Dharmapuri",
   jobs: "Find your next opportunity.",
   about: "About Pradeep Enterprises",
-  track: "Track your application",
+
   contact: "Contact recruitment",
   privacy: "Candidate privacy",
   benefits: "Benefits that support your growth.",
-  apply: "Apply",
 };
 export async function generateMetadata({ params }: Props) {
   const { path = [] } = await params;
   const title =
     (path[1]
-      ? (await rows("jobs")).find((j) => active(j) && j.slug === path[1])?.title
+      ? vacancies.find((j) => active(j) && j.slug === path[1])?.title
       : names[path[0] || "home"]) + " | Pradeep Enterprises";
   return {
     title,
     description: intro,
-    alternates: { canonical: site + "/" + path.join("/") },
-    openGraph: { title, description: intro, images: [site + "/0.webp"] },
-    robots: { index: !["apply", "track"].includes(path[0]) },
+    alternates: site ? { canonical: site + "/" + path.join("/") } : undefined,
+    openGraph: {
+      title,
+      description: intro,
+      images: site ? [site + "/0.webp"] : [],
+    },
   };
 }
 function About() {
@@ -215,10 +227,10 @@ function Detail({ j, jobs }: { j: Job; jobs: Job[] }) {
               subject to results and policy.
             </small>
           )}
-          <Link className="btn apply" href={"/apply/" + j.slug}>
-            Apply Now
-          </Link>
-          <a href={wa(j.title)}>WhatsApp enquiry</a>
+          <a className="btn apply" href={wa(j.title)}>
+            Apply via WhatsApp
+          </a>
+
           <a href="tel:+919384424222">Call +91 93844 24222</a>
         </aside>
       </section>
@@ -256,18 +268,11 @@ function Detail({ j, jobs }: { j: Job; jobs: Job[] }) {
 export default async function Page({ params }: Props) {
   const { path = [] } = await params,
     [p = "home", slug] = path;
-  if (
-    !Object.hasOwn(names, p) ||
-    path.length > 2 ||
-    (slug && !["jobs", "apply"].includes(p))
-  )
+  if (!Object.hasOwn(names, p) || path.length > 2 || (slug && p !== "jobs"))
     notFound();
-  const jobs =
-      ["jobs", "apply", "home"].includes(p) && (await accepting())
-        ? (await rows("jobs")).filter(active)
-        : [],
+  const jobs = vacancies.filter(active),
     j = jobs.find((j) => j.slug === slug);
-  if ((slug || p === "apply") && !j) notFound();
+  if (slug && !j) notFound();
   return (
     <>
       <Header path={"/" + path.join("/")} />
@@ -298,12 +303,7 @@ export default async function Page({ params }: Props) {
             </div>
           </>
         )}
-        <div
-          className={
-            "wrap content " +
-            (["track", "apply", "privacy"].includes(p) ? "narrow" : "")
-          }
-        >
+        <div className={"wrap content " + (p === "privacy" ? "narrow" : "")}>
           {p === "home" && <About />}
           {!j && ["home", "jobs"].includes(p) && (
             <section>
@@ -312,29 +312,19 @@ export default async function Page({ params }: Props) {
               <p>{salary}</p>
             </section>
           )}
-          {j &&
-            (p === "apply" ? (
-              <>
-                <h1>Apply for {j.title}</h1>
-                <Apply job={j} />
-              </>
-            ) : (
-              <Detail j={j} jobs={jobs} />
-            ))}
+          {j && <Detail j={j} jobs={jobs} />}
+
           {p === "about" && <About />}
           {["home", "benefits"].includes(p) && <Benefits />}
           {["about", "home"].includes(p) && <Culture />}
-          {["track", "contact", "privacy"].includes(p) && <h1>{names[p]}</h1>}
-          {p === "track" && <Track />}
+          {["contact", "privacy"].includes(p) && <h1>{names[p]}</h1>}
+
           {p === "privacy" && (
             <p>
-              Pradeep Enterprises uses your contact details, professional
-              information and optional résumé to assess your application,
-              contact you, arrange interviews and provide status updates.
-              Authorised recruiters can review and download these details. Keep
-              your reference private. Do not submit identity documents, bank
-              details, Aadhaar or PAN. For questions, corrections, withdrawal or
-              deletion requests,{" "}
+              This website does not collect or store applications. Choosing
+              Apply via WhatsApp opens a draft message to Pradeep Enterprises.
+              Review it before sending. Avoid sharing identity documents or bank
+              details. For questions,{" "}
               <Link href="/contact">contact recruitment</Link>.
             </p>
           )}
@@ -379,11 +369,10 @@ export default async function Page({ params }: Props) {
             <Link href="/about">About Us</Link>
             <Link href="/jobs">Current openings</Link>
             <Link href="/benefits">Employee benefits</Link>
-            <Link href="/track">Track application</Link>
+
             <a href="tel:+919384424222">Recruitment +91 93844 24222</a>
             <a href={wa()}>WhatsApp</a>
             <Link href="/privacy">Privacy</Link>
-            <Link href="/admin/login">Recruiter login</Link>
           </div>
           Growing together through service, teamwork and opportunity.
           <small>

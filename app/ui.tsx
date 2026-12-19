@@ -31,36 +31,24 @@ export function Header({ path }: { path: string }) {
       <div className="wrap bar">
         <Logo />
         <nav className={open ? "open" : ""} onClick={() => set(false)}>
-          {[
-            "Home",
-            "About Us",
-            "Careers",
-            "Benefits",
-            "Contact",
-            "Track Application",
-          ].map((s, i) => {
-            const url = [
-              "/",
-              "/about",
-              "/jobs",
-              "/benefits",
-              "/contact",
-              "/track",
-            ][i];
-            return (
-              <Link
-                key={s}
-                aria-current={
-                  path === url || (i === 2 && /^\/(apply|jobs)\//.test(path))
-                    ? "page"
-                    : undefined
-                }
-                href={url}
-              >
-                {s}
-              </Link>
-            );
-          })}
+          {["Home", "About Us", "Careers", "Benefits", "Contact"].map(
+            (s, i) => {
+              const url = ["/", "/about", "/jobs", "/benefits", "/contact"][i];
+              return (
+                <Link
+                  key={s}
+                  aria-current={
+                    path === url || (i === 2 && /^\/jobs\//.test(path))
+                      ? "page"
+                      : undefined
+                  }
+                  href={url}
+                >
+                  {s}
+                </Link>
+              );
+            },
+          )}
         </nav>
         <Link className="btn" href="/jobs">
           Apply Now <ArrowUpRight />
@@ -329,11 +317,9 @@ export function Jobs({
             </small>
           </div>
           <Link href={"/jobs/" + j.slug}>View Details</Link>
-          <Link className="btn" href={"/apply/" + j.slug}>
-            Apply Now <ArrowUpRight />
-          </Link>
-          <a href={wa(j.title)} aria-label={"WhatsApp enquiry for " + j.title}>
+          <a className="btn" href={wa(j.title)}>
             <MessageCircle />
+            Apply via WhatsApp
           </a>
         </article>
       ))}
